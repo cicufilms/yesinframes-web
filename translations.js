@@ -1345,5 +1345,16 @@ window.YIF_TRANSLATIONS = [
     "Four quick questions to check your date. Then we’ll continue on WhatsApp.",
     "Quatre questions rapides pour vérifier la date. Puis nous continuons sur WhatsApp.",
     "Quattro brevi domande per verificare la data. Poi continuiamo su WhatsApp."
-  ]
+  ],
+  /* Textos legales (03/12/2026): enlaces del pie y aviso del cuestionario. */
+  ["Aviso legal", "Legal notice", "Mentions légales", "Note legali"],
+  ["Privacidad", "Privacy", "Confidentialité", "Privacy"],
+  ["Cookies", "Cookies", "Cookies", "Cookie"],
+  [
+    "Al continuar, me enviáis vuestras respuestas por WhatsApp. Cómo trato vuestros datos:",
+    "When you continue, you send me your answers on WhatsApp. How I handle your details:",
+    "En continuant, vous m’envoyez vos réponses sur WhatsApp. Comment je traite vos données :",
+    "Continuando, mi inviate le vostre risposte su WhatsApp. Come tratto i vostri dati:"
+  ],
+  ["política de privacidad", "privacy policy", "politique de confidentialité", "informativa sulla privacy"]
 ];

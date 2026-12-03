@@ -1,0 +1,38 @@
+/* Páginas legales (aviso legal, privacidad y cookies). */
+@font-face{font-family:'Editors Note';src:url('assets/fonts/editors-note-extralight.otf') format('opentype');font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:'Editors Note';src:url('assets/fonts/editors-note-extralight-italic.otf') format('opentype');font-weight:200;font-style:italic;font-display:swap}
+
+:root{
+  --paper:#f4f0e8;
+  --ink:#1a1d18;
+  --soft:#5d5f56;
+  --line:rgba(26,29,24,.14);
+  --green:#3f5145;
+}
+
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.7 'Inter Tight',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+.legal-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:860px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right,0px)) 0 max(20px,env(safe-area-inset-left,0px))}
+.legal-wordmark{color:var(--ink);font:200 1rem/1 'Editors Note',Georgia,serif;letter-spacing:.14em;text-decoration:none;text-transform:uppercase}
+.legal-back{color:var(--soft);font-size:.8rem}
+
+.legal{max-width:720px;margin:0 auto;padding:56px max(20px,env(safe-area-inset-right,0px)) 72px max(20px,env(safe-area-inset-left,0px))}
+.legal h1{margin:0 0 .35em;font:200 clamp(2.6rem,8vw,4rem)/1 'Editors Note',Georgia,serif;letter-spacing:-.02em}
+.legal h2{margin:2.4rem 0 .5rem;font:200 1.65rem/1.15 'Editors Note',Georgia,serif}
+.legal p,.legal li{max-width:65ch}
+.legal ul{padding-left:1.2rem}
+.legal li+li{margin-top:.35rem}
+.legal .updated{margin:0 0 2.2rem;color:var(--soft);font-size:.82rem}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+.legal table{width:100%;border-collapse:collapse;font-size:.88rem}
+.legal th,.legal td{padding:.65rem .8rem .65rem 0;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.legal th{font-weight:600}
+.legal code{font-size:.85em;overflow-wrap:anywhere}
+
+.legal-footer{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;max-width:720px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-right,0px)) 40px max(20px,env(safe-area-inset-left,0px));border-top:1px solid var(--line);color:var(--soft);font-size:.8rem}
+.legal-footer a{color:inherit}
+@media (max-width:520px){.legal table{font-size:.8rem}.legal th,.legal td{padding-right:.55rem}}
