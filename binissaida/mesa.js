@@ -5,16 +5,23 @@
   const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
   const cuerpo = document.body, mesa = $('#mesa');
   const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  const vertical = matchMedia('(orientation:portrait)');
+  const vertical = matchMedia('screen and (orientation:portrait)');
   const p = D.precio, total = p.trimestre.reduce((a, b) => a + b, 0);
   const textos = {
-    casa: D.casa, lugar: D.lugar, titulo: D.titulo, firma: D.firma, vistoBueno: D.vistoBueno, pieCasos: D.pieCasos, incluye: p.incluye,
-    mes: miles(p.mes) + ' €', almes: 'al mes + ' + p.impuesto,
-    trimestre: miles(total) + ' €', masIva: '+ ' + p.impuesto, desglose: p.trimestre.map(miles).join(' + ')
+    casa: D.casa, lugar: D.lugar, titulo: D.titulo, firma: D.firma, vistoBueno: D.vistoBueno, pieCasos: D.pieCasos,
+    mes: miles(p.mes) + ' €', almes: 'al mes + ' + p.impuesto, masIva: '+ ' + p.impuesto,
+    trimestre: miles(total) + ' €', desglose: p.trimestre.map(miles).join(' + '),
+    cartaTitulo: D.carta.titulo, cartaPie: D.carta.pie, fuera0: D.carta.fuera[0], fuera1: D.carta.fuera[1], fuera2: D.carta.fuera[2]
   };
   $$('[data-t]').forEach(e => { e.textContent = textos[e.dataset.t] || ''; });
+  $('h1').dataset.texto = D.casa;
+  D.carta.platos.forEach(x => {
+    const li = document.createElement('li');
+    ['small', 'b', 'span'].forEach((q, i) => { const e = document.createElement(q); e.textContent = x[i]; li.appendChild(e); });
+    $('#platos').appendChild(li);
+  });
   document.title = D.casa;
-  if (!p.verTrimestre) { $('.trimestre').remove(); $('#z8').removeAttribute('data-pasos'); }
+  if (!p.verTrimestre) { $('.trimestre').remove(); $('#z8').dataset.pasos = 1; }
   (function () {
     const n = 220, c = document.createElement('canvas'); c.width = c.height = n;
     const x = c.getContext('2d'), im = x.createImageData(n, n);
@@ -63,7 +70,7 @@
     : [curva([[.4, 1.4], [.9, .5], [1.9, .3], [2.6, 1], [2.3, 2.2], [1.3, 3.6], [.3, 4.9], [1.3, 4.7], [2.2, 4.8], [3.1, 4.7]])];
   function lapiz(donde, trazos, o) {
     const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    const g = .7;
+    const g = .8;
     s.setAttribute('viewBox', [-g, -g, o.w + 2 * g, o.h + 2 * g].join(' '));
     s.setAttribute('aria-hidden', 'true');
     s.setAttribute('class', 'lapiz' + (o.clara ? ' clara' : ''));
@@ -100,12 +107,12 @@
   let marcas3 = [];
   function contactos() {
     const c = $('#contactos'); c.innerHTML = ''; marcas3 = [];
-    const v = vertical.matches, porTira = v ? 7 : 11, h = v ? 8.9 : 9.55, desvio = v ? [0, .7, .2, .9, .4] : [0, 1.1, .35];
+    const v = vertical.matches, porTira = v ? 7 : 11, h = v ? 8.75 : 9.8;
     c.style.setProperty('--h', h); c.style.setProperty('--ph', h);
     let tira, orden = 0;
     for (let k = 0; k < 32; k++) {
       const n = 32 - k;
-      if (k % porTira === 0) { tira = document.createElement('div'); tira.className = 'tira'; tira.style.marginLeft = 'calc(' + desvio[(k / porTira) % desvio.length] + '*var(--u))'; tira.style.setProperty('--h', h); tira.style.setProperty('--ph', h); c.appendChild(tira); }
+      if (k % porTira === 0) { tira = document.createElement('div'); tira.className = 'tira'; tira.style.setProperty('--h', h); tira.style.setProperty('--ph', h); c.appendChild(tira); }
       const f = foto('r' + String(n).padStart(2, '0') + '.jpg', { n: fechas[n - 1], alt: 'Portada del reel del ' + fechas[n - 1] });
       if (hablan[n]) {
         const espera = .35 + orden * .28; orden++;
@@ -123,26 +130,25 @@
   const casos = D.casos.filter(c => c.ver), caja = $('#casos');
   function ponCasos() {
     caja.innerHTML = '';
-    const v = vertical.matches, otros = casos.filter(c => !c.propia), propias = casos.filter(c => c.propia), n = casos.length;
+    const v = vertical.matches, otros = casos.filter(c => !c.propia), propias = casos.filter(c => c.propia), n = casos.length; caja.classList.toggle('muchos', n > 4);
     otros.concat(propias).forEach((c, i) => {
-      const f = document.createElement('figure'); f.className = (c.propia ? 'marco' : 'placa') + ' caso'; f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ampliar ' + c.nombre);
+      const f = document.createElement('figure'); f.className = 'copia caso'; f.tabIndex = 0; f.setAttribute('role', 'button'); f.setAttribute('aria-label', 'Ampliar ' + c.nombre);
       const im = new Image(); im.src = 'img/' + c.foto; im.alt = c.nombre;
-      if (c.propia) { const w = document.createElement('span'); w.className = 'ventana'; w.appendChild(im); const q = document.createElement('figcaption'); q.className = 'pluma'; q.textContent = c.detalle; f.append(w, q); } else f.appendChild(im);
+      f.appendChild(im);
       const d = document.createElement('div'); d.className = 'dato';
-      const giro = [-1, .7, -.5, 1, -.8][i % 5], baja = [0, 1.5, .4, 1.2, .9][i % 5];
+      const giro = [-1.3, .9, -.6, 1.2, -.8][i % 5], baja = [0, 1.7, .4, 1.3, .9][i % 5];
       let l, t, w, pie;
       if (!v) {
-        const hueco = (propias.length ? 88 : 91) / n; w = Math.min(17.6, hueco - 3.4); l = 6 + i * hueco + (c.propia ? 1.4 : 0); t = 11.6 + baja; pie = 44.4;
-        if (c.propia) { w = Math.min(20.6, hueco); t = 12.4; }
+        const hueco = 90 / n; w = Math.min(17.8, hueco - 3.6); l = 6 + i * hueco; t = 11.4 + baja; pie = 44.8;
       } else {
-        w = n > 4 ? 10 : 15.4; l = 5 + (i % 2) * 24.2; const fila = Math.floor(i / 2), base = (n > 4 ? 14 : 14.6) + fila * (n > 4 ? 26.6 : 38.6);
-        t = base + baja * .4; pie = base + (n > 4 ? 16.6 : 26); if (c.propia) w += 2.6;
+        w = n > 4 ? 9.4 : 16.6; l = 4.6 + (i % 2) * 25.8; const fila = Math.floor(i / 2), base = 13 + fila * (n > 4 ? 25.6 : 39);
+        t = base + baja * .4; pie = base + (n > 4 ? 15.8 : 27.6);
       }
       f.style.cssText = '--l:' + l + ';--t:' + t + ';--pl:' + l + ';--pt:' + t + ';--w:' + w + ';--pw:' + w + ';--r:' + giro + 'deg';
       d.style.cssText = '--l:' + (l + .4) + ';--t:' + pie + ';--pl:' + (l + .4) + ';--pt:' + pie;
-      d.innerHTML = '<p class="mano"></p><p class="cifras"></p><p class="que"></p>';
+      d.innerHTML = '<p class="quien"></p><p class="cifras"></p><p class="que"></p>';
       d.children[0].textContent = c.nombre; d.children[2].textContent = c.que;
-      cifras(d.children[1], c, 2.7, 1.4);
+      cifras(d.children[1], c, 2.3, 1.3);
       f.addEventListener('click', e => { e.stopPropagation(); amplia(c, f); });
       caja.append(f, d);
       if (c.video) prueba(c);
@@ -167,29 +173,22 @@
   function ponMes() {
     mes.innerHTML = ''; marcas7.forEach(m => m.remove()); marcas7 = [];
     const v = vertical.matches, campo = $('#z7 .campo'), dia = 12;
-    mes.style.gridTemplateColumns = 'repeat(' + (v ? 10 : 30) + ',1fr)';
+    mes.style.gridTemplateColumns = v ? 'repeat(10,1fr)' : 'repeat(' + (dia - 1) + ',1fr) 2fr repeat(' + (30 - dia) + ',1fr)';
     for (let d = 1; d <= 30; d++) { const s = document.createElement('span'); s.textContent = d; if (d === dia) s.className = 'dia'; mes.appendChild(s); }
     if (!v) {
-      const paso = 88 / 30, x = 6 + (dia - .5) * paso;
-      marcas7.push(lapiz(campo, doble(circulo, 3.7, 3.9, 23), { l: x - 1.85, t: 43.05, w: 3.7, h: 3.9, espera: .75 }));
-      marcas7.push(lapiz(campo, [curva([[1.2, 9.6], [.2, 6.6], [1.6, 3.4], [5.2, .8]]), curva([[2.4, .5], [5.2, .8], [4.2, 3.4]])], { l: x - 1.4, t: 31.4, w: 6, h: 11, espera: 1.25, dura: .5 }));
-      marcas7.push(lapiz(campo, [linea(94 - x - 3.4, .8, 5), linea(94 - x - 4.4, .8, 31)], { l: x + 3, t: 47.9, w: 94 - x - 3.4, h: .8, espera: 1.7, dura: .9 }));
+      const paso = 88 / 31, x = 6 + dia * paso, y = 43 + 2.98;
+      marcas7.push(lapiz(campo, doble(circulo, 4.6, 4.9, 23), { l: x - 2.3, t: y - 2.45, w: 4.6, h: 4.9, espera: .75 }));
+      marcas7.push(lapiz(campo, [curva([[1.4, 9.4], [.3, 6.4], [1.6, 3.2], [4.6, .8]]), curva([[1.9, .4], [4.6, .8], [3.8, 3.4]])], { l: x - 1.6, t: y - 13, w: 5, h: 10, espera: 1.25, dura: .5 }));
+      marcas7.push(lapiz(campo, [linea(94 - x - 3.6, .8, 5), linea(94 - x - 4.6, .8, 31)], { l: x + 3, t: y + 1.35, w: 94 - x - 3.6, h: .8, espera: 1.7, dura: .9 }));
     } else {
-      const alto = 5.1, y = 57 + alto * 1.5;
-      marcas7.push(lapiz(campo, doble(circulo, 5, 4.8, 23), { l: 4 + 1.5 * 4.8 - 2.5, t: y - 2.4, w: 5, h: 4.8, espera: .75 }));
-      marcas7.push(lapiz(campo, [curva([[.6, 11], [.2, 7.4], [3, 3.6], [9.4, 1.6]]), curva([[6.4, .3], [9.4, 1.6], [7.8, 4.4]])], { l: 12, t: 45.4, w: 10, h: 12, espera: 1.2, dura: .5 }));
-      marcas7.push(lapiz(campo, [linea(37, .7, 5)], { l: 14.4, t: y + 1.75, w: 37, h: .7, espera: 1.6, dura: .5 }));
-      marcas7.push(lapiz(campo, [linea(46, .7, 8)], { l: 5, t: y + alto + 1.75, w: 46, h: .7, espera: 2, dura: .6 }));
+      const alto = 5.6, y = 57.6 + 1 + alto * 1.5;
+      marcas7.push(lapiz(campo, doble(circulo, 5.2, 5, 23), { l: 4 + 1.5 * 4.8 - 2.6, t: y - 2.5, w: 5.2, h: 5, espera: .75 }));
+      marcas7.push(lapiz(campo, [curva([[.6, 13], [.2, 8.4], [3, 4], [9.8, 1.6]]), curva([[6.6, .2], [9.8, 1.6], [8, 4.6]])], { l: 11.6, t: 44.4, w: 10, h: 13.6, espera: 1.2, dura: .5 }));
+      marcas7.push(lapiz(campo, [linea(37, .7, 5)], { l: 14.6, t: y + 1.6, w: 37, h: .7, espera: 1.6, dura: .5 }));
+      marcas7.push(lapiz(campo, [linea(46, .7, 8)], { l: 5, t: y + alto + 1.6, w: 46, h: .7, espera: 2, dura: .6 }));
     }
   }
   ponMes();
-  let marca8 = null;
-  function ponPrecio() {
-    const u = $('.trimestre u'); if (!u) return;
-    u.innerHTML = ''; const w = vertical.matches ? 29 : 24;
-    marca8 = lapiz(u, [linea(w, .9, 3), linea(w * .8, .9, 12)], { l: 0, t: 0, w: w, h: .9, espera: 1.3 });
-  }
-  ponPrecio();
   const NM = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
   const ND = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   (function () {
@@ -210,8 +209,8 @@
         bt.addEventListener('click', e => {
           e.stopPropagation(); if (antes) antes.classList.remove('elegido'); if (marca) marca.remove();
           if (antes === bt) { antes = marca = null; $('#cuando').textContent = '¿Qué día empezamos?'; return; }
-          antes = bt; bt.classList.add('elegido'); marca = lapiz(li, doble(circulo, 5, 4.6, 40 + d), { l: 0, t: 0, w: 5, h: 4.6 });
-          marca.style.left = 'calc(50% - 3.2*var(--u))'; marca.style.top = 'calc(50% - 3*var(--u))'; pinta(marca);
+          antes = bt; bt.classList.add('elegido'); marca = lapiz(li, doble(circulo, 4.4, 4.1, 40 + d), { l: 0, t: 0, w: 4.4, h: 4.1 });
+          marca.style.left = 'calc(50% - 3*var(--u))'; marca.style.top = 'calc(50% - 2.95*var(--u))'; pinta(marca);
           $('#cuando').textContent = 'Nos vemos el ' + ND[f.getDay()] + ' ' + d + ' de ' + NM[mm] + '.';
         });
         li.appendChild(bt); o.appendChild(li);
@@ -222,31 +221,31 @@
   const SITIO = [[0, 0], [1, 0], [2, 0], [2, 1], [1, 1], [0, 1], [0, 2], [1, 2], [2, 2]];
   const zonas = $$('.zona'); let aqui = 0;
   zonas.forEach((z, i) => { z.style.setProperty('--x', SITIO[i][0]); z.style.setProperty('--y', SITIO[i][1]); });
-  const paso = z => z.classList.contains('paso-1') ? 1 : 0;
+  const pasos = z => +z.dataset.pasos || 0, paso = z => z.classList.contains('paso-2') ? 2 : z.classList.contains('paso-1') ? 1 : 0;
+  const pon = (z, n) => { z.classList.toggle('paso-1', n > 0); z.classList.toggle('paso-2', n > 1); };
   function marcasDe(i, ya) {
     const z = zonas[i];
     if (i === 2) marcas3.forEach(m => paso(z) ? pinta(m, ya) : borra(m));
     if (i === 6) marcas7.forEach(m => pinta(m, ya));
-    if (i === 7) paso(z) ? pinta(marca8, ya) : borra(marca8);
   }
   function ve(i, quieto) {
     aqui = Math.max(0, Math.min(zonas.length - 1, i)); cuerpo.classList.remove('entera');
     if (quieto) { cuerpo.classList.add('quieto'); setTimeout(() => cuerpo.classList.remove('quieto'), 60); }
     mesa.style.setProperty('--cx', SITIO[aqui][0]); mesa.style.setProperty('--cy', SITIO[aqui][1]);
-    zonas.forEach((z, k) => { z.inert = k !== aqui; }); zonas[aqui].classList.add('vista');
+    zonas.forEach((z, k) => { z.inert = k !== aqui; z.classList.toggle('activa', k === aqui); }); zonas[aqui].classList.add('vista');
     $$('#indice button[data-i]').forEach(b => b.setAttribute('aria-current', String(+b.dataset.i === aqui)));
     marcasDe(aqui, quieto);
   }
   function avanza() {
     if (cuerpo.classList.contains('entera')) return ve(aqui);
     const z = zonas[aqui];
-    if (z.dataset.pasos && !paso(z)) { z.classList.add('paso-1'); marcasDe(aqui); return; }
+    if (paso(z) < pasos(z)) { pon(z, paso(z) + 1); marcasDe(aqui); return; }
     if (aqui < zonas.length - 1) ve(aqui + 1);
   }
   function vuelve() {
     if (cuerpo.classList.contains('entera')) return ve(aqui);
     const z = zonas[aqui];
-    if (z.dataset.pasos && paso(z)) { z.classList.remove('paso-1'); marcasDe(aqui); return; }
+    if (paso(z)) { pon(z, paso(z) - 1); marcasDe(aqui); return; }
     if (aqui > 0) ve(aqui - 1);
   }
   function entera() {
@@ -258,7 +257,7 @@
   function enciende(ya) {
     if (!cuerpo.classList.contains('a-oscuras')) return;
     cuerpo.classList.remove('a-oscuras');
-    if (!ya) { cuerpo.classList.add('encendiendo'); setTimeout(() => cuerpo.classList.remove('encendiendo'), 1000); }
+    if (!ya) { cuerpo.classList.add('encendiendo'); setTimeout(() => cuerpo.classList.remove('encendiendo'), 1750); }
     marcasDe(aqui);
   }
   const apaga = () => cuerpo.classList.add('a-oscuras');
@@ -267,17 +266,17 @@
   const lupa = $('#lupa'); let origen = null;
   function amplia(c, f) {
     lupa.innerHTML = ''; origen = f; const caja = f.getBoundingClientRect();
-    const pl = document.createElement('figure'); pl.className = 'placa';
+    const pl = document.createElement('figure'); pl.className = 'copia';
     if (c.hayVideo) { const v = document.createElement('video'); v.src = 'videos/' + c.video; v.poster = 'img/' + c.foto; v.controls = true; v.playsInline = true; v.autoplay = true; v.onclick = e => e.stopPropagation(); pl.appendChild(v); }
     else { const i = new Image(); i.src = 'img/' + c.foto; i.alt = c.nombre; pl.appendChild(i); }
     const t = document.createElement('div'); t.className = 'ficha';
-    t.innerHTML = '<p class="mano"></p><div class="cifras"></div><p class="que"></p><p class="nota"></p>';
+    t.innerHTML = '<p class="quien"></p><div class="cifras"></div><p class="que"></p><p class="nota"></p>';
     t.children[0].textContent = c.nombre; t.children[2].textContent = c.que; t.children[3].textContent = c.detalle; cifras(t.children[1], c, 4, 2);
     lupa.append(pl, t); lupa.hidden = false;
     const r = pl.getBoundingClientRect(), k = caja.width / r.width;
     if (pl.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
       pl.animate([{ transform: 'translate(' + (caja.left + caja.width / 2 - r.left - r.width / 2) + 'px,' + (caja.top + caja.height / 2 - r.top - r.height / 2) + 'px) scale(' + k + ')' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.3,.05,.2,1)' });
-      lupa.animate([{ backgroundColor: 'rgba(240,243,241,0)' }, { backgroundColor: 'rgba(240,243,241,.975)' }], 380); t.animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], 620);
+      lupa.animate([{ backgroundColor: 'rgba(20,44,37,0)' }, { backgroundColor: 'rgba(20,44,37,.975)' }], 380); t.animate([{ opacity: 0 }, { opacity: 0, offset: .5 }, { opacity: 1 }], 620);
     }
   }
   function cierra() { if (lupa.hidden) return false; lupa.hidden = true; lupa.innerHTML = ''; if (origen) origen.focus({ preventScroll: true }); return true; }
@@ -312,11 +311,11 @@
     avanza();
   });
   let reloj; addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; cuerpo.classList.add('mueve'); clearTimeout(reloj); reloj = setTimeout(() => cuerpo.classList.remove('mueve'), 2200); });
-  vertical.addEventListener('change', () => { contactos(); ponLargo(); ponCasos(); ponMes(); ponPrecio(); zonas.forEach((z, i) => { if (i === aqui || paso(z)) marcasDe(i, true); }); });
-  addEventListener('beforeprint', () => { zonas.forEach((z, i) => { z.inert = false; if (z.dataset.pasos) z.classList.add('paso-1'); marcasDe(i, true); }); });
-  const h = location.hash.slice(1), m = h.match(/^(\d)(\.1)?$/), raiz = document.documentElement;
+  vertical.addEventListener('change', () => { contactos(); ponLargo(); ponCasos(); ponMes(); zonas.forEach((z, i) => { if (i === aqui || paso(z)) marcasDe(i, true); }); });
+  addEventListener('beforeprint', () => { zonas.forEach((z, i) => { z.inert = false; pon(z, pasos(z)); marcasDe(i, true); }); });
+  const h = location.hash.slice(1), m = h.match(/^(\d)(?:\.(\d))?$/), raiz = document.documentElement;
   raiz.classList.add('ya'); setTimeout(() => raiz.classList.remove('ya'), 500);
-  if (m) { cuerpo.classList.remove('a-oscuras'); const i = +m[1] - 1; if (m[2] && zonas[i].dataset.pasos) zonas[i].classList.add('paso-1'); ve(i, true); }
-  else if (h === 'mesa') { cuerpo.classList.remove('a-oscuras'); ve(0, true); zonas.forEach((z, i) => { z.classList.add('vista'); if (z.dataset.pasos) z.classList.add('paso-1'); marcasDe(i, true); }); entera(); }
+  if (m) { cuerpo.classList.remove('a-oscuras'); const i = +m[1] - 1; if (m[2]) pon(zonas[i], Math.min(+m[2], pasos(zonas[i]))); ve(i, true); }
+  else if (h === 'mesa') { cuerpo.classList.remove('a-oscuras'); ve(0, true); zonas.forEach((z, i) => { z.classList.add('vista'); pon(z, pasos(z)); marcasDe(i, true); }); entera(); }
   else ve(0, true);
 })();

@@ -11,8 +11,33 @@ window.DATOS = {
       600
     ],
     "verTrimestre": true,
-    "impuesto": "IVA",
-    "incluye": "El día de rodaje, la edición y la gestión de la cuenta."
+    "impuesto": "IVA"
+  },
+  "carta": {
+    "titulo": "Menú del mes",
+    "platos": [
+      [
+        "Primero",
+        "El día de rodaje,",
+        "en vuestra casa"
+      ],
+      [
+        "Segundo",
+        "La edición,",
+        "con vuestro visto bueno"
+      ],
+      [
+        "Postre",
+        "La gestión de la cuenta,",
+        "todo el mes"
+      ]
+    ],
+    "pie": "El café lo ponéis vosotros.",
+    "fuera": [
+      "Fuera de carta",
+      "Menú degustación",
+      "tres meses"
+    ]
   },
   "vistoBueno": "Nada se publica sin vuestro visto bueno.",
   "casos": [
