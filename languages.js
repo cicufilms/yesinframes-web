@@ -90,7 +90,7 @@
     localiseValue(document.querySelector('title'), 'text', document.title, value => { document.title = value; });
     document.querySelectorAll('a[href]').forEach(link => {
       const href = link.getAttribute('href');
-      if (/^(historia|index)\.html(?:[?#]|$)/.test(href)) {
+      if (/^(agendar|index)\.html(?:[?#]|$)/.test(href)) {
         const url = new URL(href, location.href);
         url.searchParams.set('lang', language);
         link.setAttribute('href', url.pathname.split('/').pop() + url.search + url.hash);

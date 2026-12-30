@@ -1,4 +1,11 @@
 window.YIF_TRANSLATIONS = [
+  [
+    "Fotógrafo de bodas en Menorca, Mallorca e Ibiza",
+    "Wedding\u00a0photographer in\u00a0Menorca, Mallorca and\u00a0Ibiza",
+    "Photographe\u00a0de\u00a0mariage à\u00a0Minorque, Majorque et\u00a0Ibiza",
+    "Fotografo\u00a0di\u00a0matrimoni a\u00a0Minorca, Maiorca e\u00a0Ibiza"
+  ],
+  ["Últimas fechas 2027", "Last dates for 2027", "Dernières dates 2027", "Ultime date 2027"],
   ["Let’s say yes", "Let’s say yes", "Disons oui", "Diciamo sì"],
   ["Quién soy", "About me", "À propos", "Chi sono"],
   ["Conoce a", "Meet", "Rencontrez", "Conoscete"],
@@ -596,52 +603,52 @@ window.YIF_TRANSLATIONS = [
     "Investimento"
   ],
   [
-    "Bodas documentadas",
-    "Wedding stories",
-    "Reportages de mariage",
-    "Storie di matrimonio"
+    "Una sola tarifa:",
+    "A single rate:",
+    "Un tarif unique :",
+    "Un’unica tariffa:"
   ],
   [
-    "desde 900 €.",
-    "from €900.",
-    "à partir de 900 €.",
-    "da 900 €."
+    "1.800\u00a0€.",
+    "€1,800.",
+    "1\u00a0800\u00a0€.",
+    "1.800\u00a0€."
   ],
   [
-    "La cifra final depende de la fecha, la duración del acompañamiento y la localización. Sin costes ocultos ni sorpresas: lo cerramos juntos, con total claridad.",
-    "The final price depends on the date, hours of coverage and location. No hidden costs or surprises: we agree on everything clearly.",
-    "Le prix final dépend de la date, de la durée de présence et du lieu. Sans frais cachés ni surprises : nous définissons tout ensemble, clairement.",
-    "Il prezzo finale dipende dalla data, dalle ore di copertura e dal luogo. Senza costi nascosti né sorprese: definiamo tutto insieme, con chiarezza."
+    "Sin colecciones que comparar ni letra pequeña: lo dejamos todo claro antes de reservar.",
+    "No packages to compare and no small print: we make everything clear before you book.",
+    "Pas de formules à comparer ni de petites lignes : tout est clair avant la réservation.",
+    "Nessun pacchetto da confrontare e niente clausole nascoste: chiariamo tutto prima della prenotazione."
   ],
   [
-    "Completa",
-    "Complete",
-    "Complète",
-    "Completa"
+    "Qué incluye",
+    "What’s included",
+    "Ce qui est inclus",
+    "Cosa include"
   ],
   [
-    "Hasta 9 horas. La historia completa del día, desde los preparativos hasta el comienzo de la fiesta.",
-    "Up to 9 hours. The full story of your day, from getting ready to the start of the party.",
-    "Jusqu’à 9 heures. L’histoire de votre journée, des préparatifs au début de la fête.",
-    "Fino a 9 ore. La storia completa della giornata, dai preparativi all’inizio della festa."
+    "Toda la boda, sin contar horas, hasta una hora después del primer baile. Un mínimo de 600 fotografías, un álbum tipo magazine y vuestra galería online durante un año.",
+    "Your whole wedding, with no hour limit, until an hour after your first dance. At least 600 photographs, a magazine-style album and your online gallery for a year.",
+    "Tout votre mariage, sans compter les heures, jusqu’à une heure après la première danse. Au moins 600 photographies, un album style magazine et votre galerie en ligne pendant un an.",
+    "Tutto il matrimonio, senza contare le ore, fino a un’ora dopo il primo ballo. Almeno 600 fotografie, un album in stile magazine e la vostra galleria online per un anno."
   ],
   [
-    "Hasta 12 horas, con sesión preboda o postboda y entrega prioritaria.",
-    "Up to 12 hours, including a pre- or post-wedding session and priority delivery.",
-    "Jusqu’à 12 heures, avec une séance avant ou après le mariage et une livraison prioritaire.",
-    "Fino a 12 ore, con sessione prima o dopo il matrimonio e consegna prioritaria."
+    "Entrega",
+    "Delivery",
+    "Livraison",
+    "Consegna"
   ],
   [
-    "A vuestra medida",
-    "Tailored to you",
-    "Sur mesure",
-    "Su misura per voi"
+    "Vuestras fotografías, en 15 días como máximo.",
+    "Your photographs within 15 days.",
+    "Vos photographies en 15 jours maximum.",
+    "Le vostre fotografie entro 15 giorni al massimo."
   ],
   [
-    "Álbum fine art, segundo fotógrafo y entrega exprés. La cobertura se adapta a vuestra boda en Baleares o Canarias.",
-    "Fine art album, second photographer and express delivery. Coverage is tailored to your wedding in the Balearic or Canary Islands.",
-    "Album fine art, second photographe et livraison express. La couverture s’adapte à votre mariage aux Baléares ou aux Canaries.",
-    "Album fine art, secondo fotografo e consegna express. La copertura si adatta al vostro matrimonio alle Baleari o alle Canarie."
+    "Extras",
+    "Extras",
+    "Options",
+    "Extra"
   ],
   [
     "Colección Íntima",
@@ -686,10 +693,10 @@ window.YIF_TRANSLATIONS = [
     "Verifica disponibilità"
   ],
   [
-    "Precios sin IVA",
-    "Prices exclude VAT",
-    "Prix hors TVA",
-    "Prezzi IVA esclusa"
+    "Precio final, impuestos incluidos",
+    "Final price, taxes included",
+    "Prix final, taxes comprises",
+    "Prezzo finale, tasse incluse"
   ],
   [
     "Preguntas",
@@ -746,22 +753,16 @@ window.YIF_TRANSLATIONS = [
     "Come verifichiamo la tua disponibilità?"
   ],
   [
-    "Contadme la fecha, el lugar, el número aproximado de invitados y la cobertura que os gustaría; a partir de ahí seguimos hablando para concretar la propuesta.",
-    "Tell me the date, location, approximate guest count and coverage you’d like. We’ll take it from there and shape your proposal together.",
-    "Indiquez-moi la date, le lieu, le nombre approximatif d’invités et la couverture souhaitée ; nous en discuterons ensuite pour préciser la proposition.",
-    "Ditemi la data, il luogo, il numero indicativo di invitati e la copertura desiderata; poi ne parleremo per definire la proposta."
+    "Contadme la fecha, el lugar, el número aproximado de invitados y el presupuesto que tenéis pensado para la fotografía; a partir de ahí seguimos hablando para concretar la propuesta.",
+    "Tell me the date, location, approximate guest count and the budget you have in mind for photography. We’ll take it from there and shape your proposal together.",
+    "Indiquez-moi la date, le lieu, le nombre approximatif d’invités et le budget prévu pour la photographie ; nous en discuterons ensuite pour préciser la proposition.",
+    "Ditemi la data, il luogo, il numero indicativo di invitati e il budget previsto per la fotografia; poi ne parleremo per definire la proposta."
   ],
   [
     "¿Cuánto cuesta?",
     "How much does it cost?",
     "Combien cela coûte-t-il ?",
     "Quanto costa?"
-  ],
-  [
-    "Desde 900 €. La cifra final depende de la fecha, la duración y el lugar de vuestra boda, y la cerramos juntos antes de reservar.",
-    "From €900. The final price depends on the date, duration and location of your wedding, and we agree on it together before you book.",
-    "À partir de 900 €. Le prix final dépend de la date, de la durée et du lieu de votre mariage. Nous le fixons ensemble avant la réservation.",
-    "Da 900 €. Il prezzo finale dipende dalla data, dalla durata e dal luogo del matrimonio, e lo concordiamo insieme prima della prenotazione."
   ],
   [
     "¿Qué pasa si cambia el ritmo del día?",
@@ -997,6 +998,19 @@ window.YIF_TRANSLATIONS = [
     "Ailleurs aux Baléares",
     "Nel resto delle Baleari"
   ],
+  ["Preboda", "Pre-wedding session", "Séance avant le mariage", "Servizio pre-matrimonio"],
+  ["Postboda", "Post-wedding session", "Séance après le mariage", "Servizio post-matrimonio"],
+  ["Álbum premium", "Premium album", "Album premium", "Album premium"],
+  ["Entrega exprés en 7\u00a0días", "7-day express delivery", "Livraison express en 7\u00a0jours", "Consegna express in 7\u00a0giorni"],
+  ["A consultar.", "Price on request.", "Tarif sur demande.", "Prezzo su richiesta."],
+  [
+    "1.800\u00a0€, impuestos incluidos: una sola tarifa, sin colecciones. Preboda, postboda, álbum premium y entrega exprés en 7\u00a0días van aparte: preguntadme y os digo el precio.",
+    "€1,800, taxes included: a single rate, no packages. Pre-wedding and post-wedding sessions, a premium album and 7-day express delivery are separate: ask me and I’ll tell you the price.",
+    "1\u00a0800\u00a0€, taxes comprises : un tarif unique, sans formules. La séance avant ou après le mariage, l’album premium et la livraison express en 7\u00a0jours sont en option : demandez-moi et je vous donne le prix.",
+    "1.800\u00a0€, tasse incluse: un’unica tariffa, senza pacchetti. Servizio pre o post-matrimonio, album premium e consegna express in 7\u00a0giorni sono a parte: chiedetemi e vi dico il prezzo."
+  ],
+  ["Menorca", "Menorca", "Minorque", "Minorca"],
+  ["Mallorca", "Mallorca", "Majorque", "Maiorca"],
   ["Canarias", "Canary Islands", "Canaries", "Canarie"],
   [
     "Una cifra aproximada",
@@ -1356,5 +1370,21 @@ window.YIF_TRANSLATIONS = [
     "En continuant, vous m’envoyez vos réponses sur WhatsApp. Comment je traite vos données :",
     "Continuando, mi inviate le vostre risposte su WhatsApp. Come tratto i vostri dati:"
   ],
-  ["política de privacidad", "privacy policy", "politique de confidentialité", "informativa sulla privacy"]
+  ["política de privacidad", "privacy policy", "politique de confidentialité", "informativa sulla privacy"],
+  /* Cuestionario (22/12/2026): la última pregunta pasa a ser el presupuesto para la fotografía. */
+  ["El último gesto", "One last step", "Un dernier petit pas", "Un ultimo piccolo passo"],
+  ["Y ahora,", "And now,", "Et maintenant,", "E ora,"],
+  ["lo práctico.", "the practical part.", "le côté pratique.", "la parte pratica."],
+  [
+    "¿Qué presupuesto tenéis pensado para la fotografía?",
+    "What budget do you have in mind for photography?",
+    "Quel budget prévoyez-vous pour la photographie ?",
+    "Che budget avete previsto per la fotografia?"
+  ],
+  ["Orientativo y sin compromiso.", "Just a rough idea, with no obligation.", "À titre indicatif, sans engagement.", "Indicativo e senza impegno."],
+  ["Menos de 1.200\u00a0€", "Under €1,200", "Moins de 1\u00a0200\u00a0€", "Meno di 1.200\u00a0€"],
+  ["1.200 — 1.800\u00a0€", "€1,200 — €1,800", "1\u00a0200 — 1\u00a0800\u00a0€", "1.200 — 1.800\u00a0€"],
+  ["1.800 — 2.500\u00a0€", "€1,800 — €2,500", "1\u00a0800 — 2\u00a0500\u00a0€", "1.800 — 2.500\u00a0€"],
+  ["Más de 2.500\u00a0€", "Over €2,500", "Plus de 2\u00a0500\u00a0€", "Oltre 2.500\u00a0€"],
+  ["Presupuesto para la fotografía", "Photography budget", "Budget photo", "Budget per la fotografia"]
 ];

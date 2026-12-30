@@ -36,7 +36,7 @@
 
     var destination = new URL(link.href, window.location.href);
     if (destination.origin !== window.location.origin ||
-        !/\/historia\.html$/.test(destination.pathname)) return;
+        !/\/agendar(?:\.html)?$/.test(destination.pathname)) return;
 
     event.preventDefault();
     leaving = true;

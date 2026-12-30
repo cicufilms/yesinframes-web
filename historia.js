@@ -12,7 +12,7 @@
       question: '¿Cuándo celebráis vuestra boda?',
       reassurance: 'Solo cuatro gestos. Menos de un minuto.',
       image: 'assets/weddings/hero-dress-rug.webp',
-      options: ['2026', '2027', '2028', 'Aún no lo sabemos']
+      options: ['2027', '2028', '2029', 'Aún no lo sabemos']
     },
     {
       key: 'lugar',
@@ -21,7 +21,7 @@
       question: '¿Dónde celebraréis vuestra boda?',
       reassurance: 'Una elección y seguimos.',
       image: 'assets/weddings/sunset.webp',
-      options: ['Menorca', 'Resto de Baleares', 'Canarias', 'Aún no lo sabemos']
+      options: ['Menorca', 'Mallorca', 'Ibiza', 'Aún no lo sabemos']
     },
     {
       key: 'invitados',
@@ -34,13 +34,17 @@
       unsure: 'Aún no lo sabemos'
     },
     {
-      key: 'cobertura',
-      kicker: 'Vuestro día, de principio a fin',
-      title: '¿Cuánto de vuestro día<br>queremos contar?',
-      question: '¿Qué os gustaría que cubriera?',
-      reassurance: 'Lo afinamos juntos después, sin compromiso.',
+      // Presupuesto para filtrar contactos: los tramos giran en torno a la
+      // tarifa única de 2027 (1.800 € por boda).
+      // \u00a0 = espacio que no se parte, para que el € no quede solo en otra línea.
+      key: 'presupuesto',
+      kicker: 'El último gesto',
+      title: 'Y ahora,<br>lo práctico.',
+      question: '¿Qué presupuesto tenéis pensado para la fotografía?',
+      reassurance: 'Orientativo y sin compromiso.',
       image: 'assets/weddings/getting-ready-tie.webp',
-      options: ['Ceremonia y banquete', 'Desde los preparativos', 'Todo, más preboda o postboda', 'Aún no lo sabemos']
+      options: ['Menos de 1.200\u00a0€', '1.200 — 1.800\u00a0€', '1.800 — 2.500\u00a0€', 'Más de 2.500\u00a0€'],
+      unsure: 'Aún no lo sabemos'
     }
   ];
 
@@ -80,7 +84,7 @@
 
   function buildMessage(isFinal) {
     var lines = [t('Hola Víctor, nos gustaría contarte nuestra boda y conocer mejor tu trabajo.'), ''];
-    [['fecha', 'Fecha'], ['lugar', 'Lugar'], ['invitados', 'Invitados'], ['cobertura', 'Nos gustaría cubrir']].forEach(function (item) {
+    [['fecha', 'Fecha'], ['lugar', 'Lugar'], ['invitados', 'Invitados'], ['presupuesto', 'Presupuesto para la fotografía']].forEach(function (item) {
       if (answers[item[0]]) lines.push(t(item[1]) + ': ' + t(answers[item[0]]));
     });
     if (isFinal) lines.push('', t('Nos gustaría conocerte y saber si tienes disponibilidad.'));
@@ -207,7 +211,7 @@
   }
 
   function updateSummary() {
-    summary.textContent = [answers.fecha, answers.lugar, answers.invitados, answers.cobertura].filter(Boolean).map(t).join('  ·  ');
+    summary.textContent = [answers.fecha, answers.lugar, answers.invitados, answers.presupuesto].filter(Boolean).map(t).join('  ·  ');
   }
 
   document.addEventListener('languagechange', function () {

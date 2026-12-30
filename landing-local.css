@@ -134,3 +134,85 @@
   .hero--landing .hero__actions--mobile { gap: 10px; }
   .hero--landing .hero__actions--mobile .link { min-height: 24px; }
 }
+
+/* Cabecera con oficio, islas y cómo se escribe (30/12/2026).
+   Título, subtítulo, botón y línea de WhatsApp caben enteros en la primera pantalla. */
+/* Los espacios duros del texto mantienen juntos el oficio, «en Menorca» y «e Ibiza». */
+.hero--landing h1 { max-width: 12.4em; margin-inline: auto; line-height: 1.04; }
+.hero--landing .hero__lead {
+  margin: 0 auto;
+  color: var(--ink);
+  font: 300 18px/1.4 var(--font-serif);
+  text-wrap: balance;
+}
+.hero--landing .hero__note {
+  margin: 0;
+  color: var(--ink);
+  font: 400 14px/1.4 var(--font-sans);
+  text-align: center;
+  text-wrap: balance;
+}
+/* El enlace secundario sigue siendo discreto, pero se toca con comodidad. */
+.hero--landing .hero__actions .link { position: relative; }
+.hero--landing .hero__actions .link::before {
+  content: '';
+  position: absolute;
+  inset: -12px -14px;
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+@media (min-width: 701px) {
+  .hero--landing { min-height: 520px; }
+  .hero--landing .hero__copy { padding-block: 40px; }
+  .hero--landing h1 { font-size: clamp(38px, min(5.2vw, 9.2svh), 104px); }
+  .hero--landing h1:lang(en), .hero--landing h1:lang(fr), .hero--landing h1:lang(it) { font-size: clamp(34px, min(4.6vw, 9.2svh), 92px); }
+  .hero--landing h1:lang(fr) { font-size: clamp(32px, min(4.15vw, 9.2svh), 84px); }
+  .hero--landing .hero-collage__two { right: 11%; }
+  .hero--landing .hero__lead { max-width: 31em; margin-top: clamp(16px, 3svh, 30px); font-size: clamp(18px, 1.45vw, 25px); }
+  .hero--landing .hero__actions { flex-direction: column; gap: 0; margin-top: clamp(20px, 4svh, 38px); }
+  .hero--landing .hero__note { margin-top: 14px; font-size: 15px; }
+  .hero--landing .hero__actions .link { margin-top: clamp(18px, 3svh, 28px); }
+}
+
+@media (max-width: 700px) {
+  .hero--landing .hero__copy { padding: clamp(16px, 3svh, 28px) 20px 4px; }
+  .hero--landing h1 { font-size: clamp(26px, 8.2vw, 48px); }
+  /* El oficio es más largo en los otros idiomas: cada uno, el tamaño que cabe en una línea. */
+  .hero--landing h1:lang(en), .hero--landing h1:lang(it) { font-size: clamp(22px, 7.4vw, 44px); }
+  .hero--landing h1:lang(fr) { font-size: clamp(22px, 7.1vw, 42px); }
+  .hero--landing .hero__actions--mobile .btn { font-size: 20px; }
+  .hero--landing .hero-collage__two { top: 2%; right: 32%; height: 17%; }
+  .hero--landing .hero-collage__three { top: 29%; bottom: auto; right: 3%; height: 16%; }
+  .hero--landing .hero__lead { max-width: 23em; margin-top: 12px; font-size: 17px; line-height: 1.32; }
+  .hero--landing .hero__actions--mobile { gap: 0; padding: 4px 12px max(14px, env(safe-area-inset-bottom)); }
+  .hero--landing .hero__note { margin-top: 9px; }
+  .hero--landing .hero__actions--mobile .link { margin-top: 12px; }
+}
+
+/* Móvil con las barras del navegador a la vista: se recorta aire, no fotos. */
+@media (max-width: 700px) and (max-height: 720px) {
+  .hero--landing .hero__copy { padding-top: 14px; padding-bottom: 0; }
+  .hero--landing .hero__lead { margin-top: 8px; font-size: 16px; line-height: 1.3; }
+  .hero--landing .hero__note { margin-top: 7px; }
+  .hero--landing .hero__actions--mobile { padding-top: 0; padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .hero--landing .hero__actions--mobile .link { margin-top: 8px; }
+}
+
+/* Extras: uno por línea (30/12/2026). */
+.invest__extras { max-width: 25rem; margin: 0; padding: 0; list-style: none; }
+.invest__extras li { display: flex; justify-content: space-between; gap: 1.5rem; }
+.invest__extras li + li { margin-top: .5rem; }
+.invest__extras li span + span { flex: none; color: var(--ink); }
+.invest__ask { margin: .9rem 0 0; color: var(--ink); font: italic 200 1.15rem/1.3 var(--font-serif); }
+
+/* Cabecera sin subtítulo ni línea de WhatsApp (30/12/2026): las fotos translúcidas dejan libre el título. */
+@media (max-width: 700px) {
+  .hero--landing .hero__copy { padding-bottom: clamp(12px, calc((100svh - 640px) * .24), 50px); }
+  .hero--landing .hero-collage__one { top: 58%; left: 4%; width: 17%; height: 40%; }
+  .hero--landing .hero-collage__two { top: 1%; right: 32%; height: 14%; }
+  .hero--landing .hero-collage__three { top: 62%; right: 3%; width: 13%; height: 27%; }
+  .hero--landing .hero__actions--mobile .btn { font-size: 18px; }
+}
+@media (min-width: 701px) { .hero--landing .hero__actions .btn--say-yes { width: 390px; max-width: 100%; } }
